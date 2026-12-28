@@ -157,20 +157,21 @@ flush_workqueue(struct workqueue_struct *wq)
 void
 cancel_delayed_work(struct delayed_work *_work)
 {
+	del_timer(&_work->timer);
 	cancel_work(&_work->work);
 }
 
 void
 cancel_delayed_work_sync(struct delayed_work *_work)
 {
-	cancel_work(&_work->work);
-
+	del_timer_sync(&_work->timer);
 	cancel_work_sync(&_work->work);
 }
 
 void
 cancel_rearming_delayed_work(struct delayed_work *_work)
 {
+	del_timer(&_work->timer);
 	cancel_work(&_work->work);
 }
 
