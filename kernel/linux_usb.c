@@ -29,6 +29,8 @@
 
 #include <linux/input.h>
 
+#include <sys/param.h>
+
 #define to_urb(d) container_of(d, struct urb, kref)
 
 static int min_bufsize;
@@ -335,7 +337,11 @@ usb_linux_probe_p(int *p_bus, int *p_addr, int *p_index, const char **pp_desc)
 
 	index_copy = index;
 
+#if defined(__FreeBSD_version) && __FreeBSD_version >= 1600020
+	pbe = libusb20_be_alloc_default(NULL);
+#else
 	pbe = libusb20_be_alloc_default();
+#endif
 	if (pbe == NULL)
 		return (-ENXIO);
 
