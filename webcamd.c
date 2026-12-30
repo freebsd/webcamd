@@ -610,7 +610,11 @@ find_devices(void)
 	struct find_match *first_match = NULL;
 	struct find_match *curr_match = NULL;
 
+#if defined(__FreeBSD_version) && __FreeBSD_version >= 1600020
+	pbe = libusb20_be_alloc_default(NULL);
+#else
 	pbe = libusb20_be_alloc_default();
+#endif
 	if (pbe == NULL)
 		v4b_errx(EX_SOFTWARE, "Cannot allocate USB backend");
 
